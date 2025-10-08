@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import { v4 as uuidv4 } from "uuid";
 import { issueCredential } from "../api";
 
 const IssueCredentialsPage: React.FC = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
+  const [credentialid,setCredentialid] = useState("")
   const [result, setResult] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -13,11 +13,9 @@ const IssueCredentialsPage: React.FC = () => {
     setLoading(true);
     setResult(null);
 
-    const credentialId = uuidv4();
-
     try {
-    await issueCredential(name, email, credentialId);
-      setResult(`Credential issued! ID: ${credentialId}`);
+    await issueCredential(name, email, credentialid);
+      setResult(`Credential issued! ID: ${credentialid}`);
     } catch {
       setResult("Failed to issue credential");
     } finally {
@@ -34,6 +32,9 @@ const IssueCredentialsPage: React.FC = () => {
 
     <label>Email:</label>
     <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        
+      <label>Credential:</label>
+    <input type="credentialid" value={credentialid} onChange={(e) => setCredentialid(e.target.value)} required />
 
     <button type="submit">{loading ? "Issuing..." : "Issue Credential"}</button>
   </form>
