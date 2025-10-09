@@ -1,46 +1,66 @@
-# Getting Started with Create React App
+Credential App - Frontend
+-------------------------------
+This is the frontend application for the Credential Issuance & Verification System. It is built with React (Create React App) and provides a simple interface for:
+Issuing credentials
+Verifying credentials
+The app communicates with two backend microservices (Issuance and Verification), which are deployed separately.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
+Features
+--------------------------------
+Form to issue new credentials (Name, Email, Credential ID)
+Form to verify credentials by Credential ID
+Loading states with spinners for API calls
+Click-to-copy credential IDs after issuance
+Integration with backend APIs hosted on Render
 
-In the project directory, you can run:
 
-### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Tech Stack
+---------------------------------
+React (Create React App)
+TypeScript
+CSS (basic styling + spinner)
+Jest (for tests)
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
 
-### `npm test`
+Project Structure
+-----------------------------------
+frontend/
+│── src/
+│   ├── api/            # API call functions
+│   ├── pages/          # React pages (IssueCredentialsPage, VerifyCredentialsPage)
+│   ├── App.tsx         # App entry
+│   ├── index.tsx       # Main React entry point
+│── .env.local          # Example environment variables
+│── package.json        # Dependencies & scripts
+│── README.md  
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-### `npm run build`
+Environment Variables
+------------------------------------
+REACT_APP_ISSUANCE_API=https://issuance-service.onrender.com/api/issue
+REACT_APP_VERIFICATION_API=https://verification-service.onrender.com/api/verify
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Getting Started
+-----------------------------------
+git clone <your-frontend-repo-url>
+npm install
+npm start        
+npm test          #for testing
+npm run build
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+local:    http://localhost:3000/
+prod:     https://cred-7ohghty94-sivagayathri-ks-projects.vercel.app/
 
-### `npm run eject`
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Author
+------------------------------------
+Name: Sivagayathri k
+Email: shivagayathrik2000@gmail.com
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
 
-## Learn More
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
