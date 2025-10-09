@@ -52,7 +52,7 @@ npx cypress run        #for testing(end to end)
 npm run build
 
 local:    http://localhost:3000/
-prod:     https://cred-7ohghty94-sivagayathri-ks-projects.vercel.app/
+prod:     https://cred-app-theta.vercel.app
 
 
 
