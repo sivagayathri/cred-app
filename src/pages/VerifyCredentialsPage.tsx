@@ -14,7 +14,7 @@ const VerifyCredentialsPage: React.FC = () => {
     try {
       const res = await verifyCredential(credentialId);
       if (res.valid) {
-        setResult(`Valid credential issued by ${res.worker} at ${res.timestamp}`);
+        setResult(`✅ Valid credential issued by ${res.worker} at ${res.timestamp}`);
       } else {
         setResult(res.message || "Invalid credential");
       }
@@ -26,17 +26,25 @@ const VerifyCredentialsPage: React.FC = () => {
   };
 
   return (
- <div className="container">
-  <h1>Verify Credentials</h1>
-  <form onSubmit={handleVerify}>
-    <label>Credential ID:</label>
-    <input type="text" value={credentialId} onChange={(e) => setCredentialId(e.target.value)} required />
+    <div className="container">
+      <h1>Verify Credentials</h1>
+      <form onSubmit={handleVerify}>
+        <label>Credential ID:</label>
+        <input
+          type="text"
+          value={credentialId}
+          onChange={(e) => setCredentialId(e.target.value)}
+          required
+        />
 
-    <button type="submit">{loading ? "Verifying..." : "Verify"}</button>
-  </form>
-  {result && <p className="message">{result}</p>}
-</div>
+        <button type="submit" disabled={loading}>
+          {loading ? "Verifying..." : "Verify"}
+        </button>
+      </form>
 
+      {loading && <div className="spinner"></div>}  
+      {result && !loading && <p className="message">{result}</p>}
+    </div>
   );
 };
 
