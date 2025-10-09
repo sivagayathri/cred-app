@@ -48,7 +48,7 @@ Getting Started
 git clone <your-frontend-repo-url>
 npm install
 npm start        
-npm test          #for testing
+npx cypress run        #for testing(end to end)
 npm run build
 
 local:    http://localhost:3000/
