@@ -40,6 +40,7 @@ const IssueCredentialsPage: React.FC = () => {
         <label>Name:</label>
         <input
           type="text"
+          name="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
@@ -48,6 +49,7 @@ const IssueCredentialsPage: React.FC = () => {
         <label>Email:</label>
         <input
           type="email"
+          name="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
@@ -56,6 +58,7 @@ const IssueCredentialsPage: React.FC = () => {
         <label>Credential:</label>
         <input
           type="text"
+          name="credentialid"
           value={credentialid}
           onChange={(e) => setCredentialid(e.target.value)}
           required

@@ -32,6 +32,7 @@ const VerifyCredentialsPage: React.FC = () => {
         <label>Credential ID:</label>
         <input
           type="text"
+          name="credentialid"
           value={credentialId}
           onChange={(e) => setCredentialId(e.target.value)}
           required
