@@ -13,6 +13,7 @@ Form to verify credentials by Credential ID
 Loading states with spinners for API calls
 Click-to-copy credential IDs after issuance
 Integration with backend APIs hosted on Render
+End to end and component testing done via cypress.
 
 
 
@@ -32,6 +33,11 @@ frontend/
 │   ├── pages/          # React pages (IssueCredentialsPage, VerifyCredentialsPage)
 │   ├── App.tsx         # App entry
 │   ├── index.tsx       # Main React entry point
+|   |--  cypress/
+|    |─ e2e/
+│       └─ verifyCredentials.spec.ts   # E2E test for credential verification
+|         ─ fixtures/                      # Mock data
+|         ─ support/                       # Custom commands
 │── .env.local          # Example environment variables
 │── package.json        # Dependencies & scripts
 │── README.md  
@@ -45,10 +51,10 @@ REACT_APP_VERIFICATION_API=https://verification-service.onrender.com/api/verify
 
 Getting Started
 -----------------------------------
-git clone <your-frontend-repo-url>
+git clone https://github.com/sivagayathri/cred-app
 npm install
 npm start        
-npx cypress run        #for testing(end to end)
+npm run cy:run    // run vitest test(e2e/component unit test)      
 npm run build
 
 local:    http://localhost:3000/
@@ -60,6 +66,7 @@ Author
 ------------------------------------
 Name: Sivagayathri k
 Email: shivagayathrik2000@gmail.com
+Mobile: 8248362498
 
 
 
