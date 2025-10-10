@@ -65,7 +65,7 @@ const VerifyCredentialsPage: React.FC = () => {
         </form>
       )}
 
-      {loading && <div className="spinner">Verifying...</div>}
+      {loading && <div className="spinner"></div>}
       {result && !loading && <p className="message">{result}</p>}
     </div>
   );
